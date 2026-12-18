@@ -1,0 +1,29 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+*.db
+*.sqlite3
+.coverage
+htmlcov/
+node_modules/
+.next/
+dist/
+build/
+.DS_Store
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Production secrets and database backups
+backups/
+
+# Environment files
+.env.*
+!.env.example
+
+# Python build artifacts
+*.egg-info/

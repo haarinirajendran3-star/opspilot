@@ -1,0 +1,26 @@
+groups:
+  - name: opspilot-api
+    rules:
+      - alert: OpsPilotApiUnavailable
+        expr: up{job="opspilot-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          application_id: "1"
+        annotations:
+          summary: "OpsPilot API scrape target is unavailable"
+          description: "Prometheus cannot scrape the configured OpsPilot API target."
+
+      - alert: OpsPilotApiHigh5xxRate
+        expr: |
+          sum(rate(opspilot_http_requests_total{job="opspilot-api",status=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(opspilot_http_requests_total{job="opspilot-api"}[5m])), 0.001)
+          > 0.05
+        for: 3m
+        labels:
+          severity: warning
+          application_id: "1"
+        annotations:
+          summary: "OpsPilot API 5xx rate is above 5%"
+          description: "More than 5% of API requests have returned 5xx responses over the recent window."
